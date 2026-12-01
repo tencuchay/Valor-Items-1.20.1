@@ -90,8 +90,8 @@ public final class HerculesEvents {
             return;
         }
         Entity direct = source.getDirectEntity();
-        boolean melee = source.is(DamageTypes.PLAYER_ATTACK) && direct == player;
-        boolean ranged = BasicProjectiles.isOwnedBasic(direct, player);
+        boolean melee = BasicProjectiles.isMelee(source, player);
+        boolean ranged = !melee && BasicProjectiles.isProjectile(source, player);
         if (!melee && !ranged) {
             return;
         }

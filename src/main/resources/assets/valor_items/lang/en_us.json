@@ -150,5 +150,7 @@
   "ability.valor_items.zweihander.rapid.desc": "Basic attack hits increase attack speed by %1$s, stacking up to %2$s times, lasting for %3$ss.",
   "ability.valor_items.zweihander.twilight.name": "Unique Passive - Twilight",
   "ability.valor_items.zweihander.twilight.desc": "Normal attacks deal additional %1$s (+%2$s Magic Power) magic damage. Cooldown: %3$ss.",
-  "ability.valor_items.zweihander.twilight.change": "Magic damage: %s → %s"
+  "ability.valor_items.zweihander.twilight.change": "Magic damage: %s → %s",
+  "config.jade.plugin_valor_items": "Valor Items",
+  "config.jade.plugin_valor_items.magic_armor": "Magic Armor"
 }

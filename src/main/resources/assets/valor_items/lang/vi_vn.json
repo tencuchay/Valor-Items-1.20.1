@@ -150,5 +150,7 @@
   "ability.valor_items.zweihander.rapid.desc": "Đòn đánh thường trúng đích tăng %1$s tốc đánh, cộng dồn tối đa %2$s lần, kéo dài %3$ss.",
   "ability.valor_items.zweihander.twilight.name": "Nội tại duy nhất - Thánh Quang",
   "ability.valor_items.zweihander.twilight.desc": "Đòn đánh thường gây thêm %1$s (+%2$s công phép) sát thương phép. Hồi chiêu: %3$ss.",
-  "ability.valor_items.zweihander.twilight.change": "Sát thương phép: %s → %s"
+  "ability.valor_items.zweihander.twilight.change": "Sát thương phép: %s → %s",
+  "config.jade.plugin_valor_items": "Valor Items",
+  "config.jade.plugin_valor_items.magic_armor": "Giáp phép"
 }

@@ -89,7 +89,13 @@ public final class ModAttributes {
 
     @SubscribeEvent
     public static void onAttributeModification(EntityAttributeModificationEvent event) {
-        event.add(EntityType.PLAYER, MAGIC_ARMOR.get());
+        // every living entity can have magic armor (default 0), not only the player: mobs get it from commands,
+        // datapacks or other mods, and Jade shows it
+        for (EntityType<? extends net.minecraft.world.entity.LivingEntity> type : event.getTypes()) {
+            if (!event.has(type, MAGIC_ARMOR.get())) {
+                event.add(type, MAGIC_ARMOR.get());
+            }
+        }
         event.add(EntityType.PLAYER, RANGED_ATTACK.get());
         event.add(EntityType.PLAYER, CRIT_RATE.get());
         event.add(EntityType.PLAYER, CRIT_DAMAGE.get());

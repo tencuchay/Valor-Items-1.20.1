@@ -49,8 +49,8 @@ public final class FlameWraithEvents {
             event.setAmount((float) (event.getAmount() * (1.0D + stacks * ValorConfig.flamePercent(level) / 100.0D)));
         }
         // only a normal attack (a melee hit of the player himself or a projectile he shot) gives a stack
-        boolean melee = event.getSource().is(DamageTypes.PLAYER_ATTACK) && event.getSource().getDirectEntity() == player;
-        boolean ranged = BasicProjectiles.isOwnedBasic(event.getSource().getDirectEntity(), player);
+        boolean melee = BasicProjectiles.isMelee(event.getSource(), player);
+        boolean ranged = !melee && BasicProjectiles.isProjectile(event.getSource(), player);
         if ((!melee && !ranged) || !(event.getEntity() instanceof LivingEntity)) {
             return;
         }

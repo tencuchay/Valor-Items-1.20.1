@@ -28,11 +28,7 @@ public final class LifestealEvents {
 
     /** A normal attack of the player: a melee hit, or an arrow / trident he shot. */
     static boolean isBasicAttack(DamageSource source, ServerPlayer player) {
-        Entity direct = source.getDirectEntity();
-        if (source.is(DamageTypes.PLAYER_ATTACK) && direct == player) {
-            return true;
-        }
-        return BasicProjectiles.isOwnedBasic(direct, player);
+        return BasicProjectiles.isBasic(source, player);
     }
 
     private static boolean isPhysical(DamageSource source, ServerPlayer player) {

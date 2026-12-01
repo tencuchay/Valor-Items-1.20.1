@@ -123,8 +123,8 @@ public final class BlitzBladeEvents {
             dealMagicDamage(target, player, (float) (attackDamage * BlitzBladeItem.getBonusDamagePercent(level) / 100.0D));
 
             // 2) every 3rd attack: the lightning jumps to other enemies
-            // (3 attacks in a row on the SAME target; hitting another target restarts the count.
-            // If the chain is still on cooldown, it fires on the first attack after the cooldown)
+            // (3 attacks in a row; if the chain is still on cooldown when the 3rd attack lands, nothing happens
+            // and the count starts again)
             UUID id = player.getUUID();
             HitTracker tracker = HIT_TRACKERS.computeIfAbsent(id, key -> new HitTracker());
             long now = player.level().getGameTime();
@@ -138,11 +138,13 @@ public final class BlitzBladeEvents {
             tracker.lastCountedTick = now;
             tracker.hits = Math.min(tracker.hits + 1, ATTACKS_PER_CHAIN);
             long last = LAST_CHAIN_TIME.getOrDefault(id, Long.MIN_VALUE / 2);
-            if (tracker.hits >= ATTACKS_PER_CHAIN && now - last >= BlitzBladeItem.CHAIN_COOLDOWN_TICKS) {
-                tracker.hits = 0;
-                LAST_CHAIN_TIME.put(id, now);
-                startChainLightning(target, player,
-                        (float) (attackDamage * BlitzBladeItem.getSpreadDamagePercent(level) / 100.0D));
+            if (tracker.hits >= ATTACKS_PER_CHAIN) {
+                tracker.hits = 0; // the 3 attacks are used up, also when the chain is still on cooldown
+                if (now - last >= BlitzBladeItem.CHAIN_COOLDOWN_TICKS) {
+                    LAST_CHAIN_TIME.put(id, now);
+                    startChainLightning(target, player,
+                            (float) (attackDamage * BlitzBladeItem.getSpreadDamagePercent(level) / 100.0D));
+                }
             }
         } finally {
             applying = false;
@@ -324,9 +326,11 @@ public final class BlitzBladeEvents {
         boolean hadCritMark = data.contains(ValorCritEvent.LAST_CRIT_TAG);
         long critMark = data.getLong(ValorCritEvent.LAST_CRIT_TAG);
         data.remove(ValorCritEvent.LAST_CRIT_TAG);
+        BasicProjectiles.enterInternal();
         try {
             target.hurt(source, amount);
         } finally {
+            BasicProjectiles.exitInternal();
             if (hadCritMark) {
                 data.putLong(ValorCritEvent.LAST_CRIT_TAG, critMark);
             }
@@ -360,13 +364,8 @@ public final class BlitzBladeEvents {
     }
 
     private static boolean isBasicAttack(DamageSource source, ServerPlayer player) {
-        // Melee (also sweeping attacks)
-        if (source.is(DamageTypes.PLAYER_ATTACK) && source.getDirectEntity() == player) {
-            return true;
-        }
-        // Ranged: arrows, tridents and modded arrows fired by the player
-        return source.getDirectEntity() instanceof AbstractArrow
-                || BasicProjectiles.isOwnedBasic(source.getDirectEntity(), player);
+        // melee, arrows, tridents, modded arrows and the damage types of the tags of BasicProjectiles
+        return BasicProjectiles.isBasic(source, player) || source.getDirectEntity() instanceof AbstractArrow;
     }
 
     private BlitzBladeEvents() {}
